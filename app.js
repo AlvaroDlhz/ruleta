@@ -68,7 +68,7 @@ function draw() {
   }
 
   const slice = (Math.PI * 2) / options.length;
-  const fontSize = Math.max(11, Math.min(w / 22, (w / options.length) * 0.9));
+  const fontSize = Math.max(11, Math.min(w / 26, (w / options.length) * 0.9));
 
   options.forEach((label, i) => {
     // El segmento 0 empieza arriba (-90°) y avanza en sentido horario.
@@ -95,7 +95,7 @@ function draw() {
     ctx.font = `600 ${fontSize}px system-ui, sans-serif`;
     ctx.shadowColor = "rgba(0,0,0,0.35)";
     ctx.shadowBlur = 4;
-    ctx.fillText(truncate(label, w * 0.3), r * 0.9, 0);
+    ctx.fillText(truncate(label, w * 0.32), r * 0.9, 0);
     ctx.restore();
   });
 }
