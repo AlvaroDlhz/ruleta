@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruleta</title>
+  <meta name="description" content="Ruleta para elegir al azar entre opciones personalizadas.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="stage" aria-label="Ruleta">
+      <header class="brand">
+        <h1>Ruleta</h1>
+        <p>Escribe tus opciones y gira.</p>
+      </header>
+
+      <div class="wheel-wrap">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas id="wheel" width="480" height="480" role="img" aria-label="Ruleta de opciones"></canvas>
+        <button id="spin" class="spin-btn" type="button">Girar</button>
+      </div>
+
+      <p id="result" class="result" aria-live="polite"></p>
+    </section>
+
+    <aside class="panel" aria-label="Opciones">
+      <div class="panel-head">
+        <h2>Opciones <span id="count" class="count"></span></h2>
+        <button id="shuffle" class="ghost" type="button">Mezclar</button>
+      </div>
+
+      <textarea id="options" spellcheck="false" placeholder="Una opción por línea"></textarea>
+
+      <label class="toggle">
+        <input id="remove-winner" type="checkbox">
+        <span>Quitar la opción ganadora después de girar</span>
+      </label>
+
+      <div class="panel-actions">
+        <button id="reset" class="ghost" type="button">Restablecer ejemplo</button>
+        <button id="clear" class="ghost danger" type="button">Vaciar</button>
+      </div>
+
+      <div class="history">
+        <h3>Historial</h3>
+        <ol id="history"></ol>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="winner-dialog" class="winner">
+    <p class="winner-label">Salió</p>
+    <p id="winner-text" class="winner-text"></p>
+    <form method="dialog"><button class="spin-btn small">Listo</button></form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
